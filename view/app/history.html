@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filemoon</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-red-100 h-screen">
+        <aside class=" h-full bg-linear-to-r from-cyan-500 to-blue-500 absolute top-0 left-0 overflow-hidden space-y-8"
+            id="sidebar" style="width: 250px ;transition: 0.3s;">
+            <div class="flex flex-col justify-center items-center mt-5">
+                <img src="../images/avtar.png" alt="image" class="w-[80px] h-[80px] rounded-full object-cover"
+                    onclick="uploadImage()" id="pic">
+                 <h1 class="text-lg font-semibold text-white uppercase" id="fullname"></h1>
+                <p class="text-sm font-semibold text-gray-100" id="email"></p>
+            </div>
+            <div class="flex flex-col items-center gap-4  px-6 ">
+                <a href="/dashboard" class="w-full">
+                    <button class="w-full py-2 bg-rose-400 rounded-2xl hover:bg-rose-600">
+                        <i class="ri-command-line text-xl"></i>
+                        <label>Dashboard</label>
+                    </button>
+                </a>
+                <a href="/files" class="w-full">
+                    <button class="w-full py-2 bg-rose-400 rounded-2xl hover:bg-rose-600">
+                        <i class="ri-file-2-line text-xl"></i>
+                        <label>My files</label>
+                    </button>
+                </a>
+                <a href="/history" class="w-full">
+                    <button class="w-full py-2 bg-rose-400 rounded-2xl hover:bg-rose-600">
+                        <i class="ri-chat-history-line text-xl"></i>
+                        <label>History</label>
+                    </button>
+                </a>
+                <a href="#" class="w-full">
+                    <button class="w-full py-2 bg-rose-400 rounded-2xl hover:bg-rose-600" onclick="logOut()">
+                        <i class="ri-logout-circle-r-line text-xl"></i>
+                        <label>Logout</label>
+                    </button>
+                </a>
+            </div>
+
+        </aside>
+        <section id="section" style="margin-left: 250px; transition: 0.3s;">
+            <nav class="bg-white px-6 py-4 width-full shadow-lg flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="ri-contrast-2-fill text-4xl text-violet-600"></i>
+                    <h1 class="text-2xl font-semibold">Filemoon</h1>
+                </div>
+                <div class="flex gap-2">
+                    <div class="bg-gray-200 px-3 py-2 rounded-2xl" onclick="logOut()">
+                        <i class="ri-logout-circle-r-line text-xl font-semibold"></i>
+                    </div>
+                    <div class="bg-gray-200 px-3 py-2 rounded-2xl">
+                        <i onclick="togglesidebar()" class="ri-menu-2-line text-xl font-semibold"></i>
+                    </div>
+
+                </div>
+
+            </nav>
+            <div class="p-6 space-y-8">
+                <div class="flex justify-between items-center">
+                    <h1 class=" text-2xl font-semibold space">History</h1>
+                </div>
+
+
+                <table class="w-full bg-white">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-left">
+                            <th class="font-medium pl-6 py-2">Filename</th>
+                            <th class="font-medium">Email</th>
+                            <th class="font-medium">Date Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table">
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <div class="w-4/12 bg-white fixed top-0 h-full p-6 space-y-6 " style="right: -33.33%; transition: 0.3s;"
+            id="drawer">
+            <div class="flex justify-between items-center">
+                <h1 class="text-lg font-medium text-gray-600"> Adding a new file</h1>
+                <button onclick="toggleDrawer()" class="text-xl hover:text-rose-600">
+                    <i class="ri-close-circle-line text-lg"></i>
+                </button>
+            </div>
+
+            <div class="border border-gray-200 -mx-6"></div>
+            <form action="" class="space-y-4">
+                <div class="flex flex-col gap-2">
+                    <label for="" class="text-gray-500 font-medium">Filename</label>
+                    <input required type="text" class="px-2 py-3 rounded border border-gray-300"
+                        placeholder="Enter filename">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="" class="text-gray-500 font-medium">Choose a file</label>
+                    <input required type="file" class="px-2 py-3 rounded border border-gray-300"
+                        placeholder="Enter filename">
+                </div>
+                <button class="bg-rose-400 text-white py-2 px-6 font-medium hover:bg-rose-500 rounded">Uploade Now
+                </button>
+            </form>
+            <div class="bg-gray-200 h-4">
+                <div class="bg-green-400 h-full w-6/12 text-xs text-gray-600 text-center">
+                    50%
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/env.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/history.js"></script>
+</body>
+
+</html>

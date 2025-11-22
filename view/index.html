@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filemoon</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-gray-200 min-h-screen flex items-center justify-center animate__animated animate__fadeIn" >
+        <div class="relative p-[3px] rounded-[2rem] overflow-hidden">
+            <div class= " p-6 bg-white w-[400px] rounded-4xl flex flex-col items-center gap-6 animate__animated animate__pulse">
+                <div class="flex items-center gap-2">
+                    <i class="ri-contrast-2-fill text-5xl text-violet-600"></i>
+                    <h1 class="text-3xl font-semibold">Filemoon</h1>
+                </div>
+                <form class="w-full space-y-4" onsubmit="login(event)">
+                    <div class="space-y-2">
+                        <label for="" class="text-gray-500 font-base block ">Email</label>
+                        <input class="w-full p-3 rounded border border-gray-300" placeholder="email@email.com" required
+                            type="email" name="email">
+                    </div>
+                    <div class="space-y-2">
+                        <label for="" class="text-gray-500 font base block">Password</label>
+                        <input class="w-full p-3 rounded border border-gray-300" placeholder="***********" required
+                            name="password" type="password">
+                    </div>
+                    <button
+                        class="p-3 rounded-2xl w-full text-white font-semibold bg-violet-500 text-xl hover:bg-violet-600">Log
+                        in</button>
+                </form>
+                <div class="flex gap-2">
+                    <p>Don't have an account ?</p>
+                    <a href="/signup" class="text-violet-600 font-semibold">Sign up </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/env.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>
